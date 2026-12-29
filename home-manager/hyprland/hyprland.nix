@@ -1,0 +1,34 @@
+{ pkgs, ... }:
+
+{
+  wayland.windowManager.hyprland = {
+    enable = true;
+    systemd.enable = true;
+    configType = "lua";
+    extraConfig = builtins.readFile ./hyprland.lua;
+  };
+
+  xdg.configFile."hypr/hyprcursor.lua".source = ./hyprcursor.lua;
+  xdg.configFile."hypr/hyprpaper.conf".source = ./hyprpaper.conf;
+  xdg.configFile."hypr/wallpaper.jpg".source = ./wallpaper.jpg;
+
+
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+    x11.enable = true;
+
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 24;
+  };
+
+  gtk = {
+    enable = true;
+
+    cursorTheme = {
+      name = "Bibata-Modern-Classic";
+      package = pkgs.bibata-cursors;
+    };
+  };
+}

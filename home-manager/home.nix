@@ -2,6 +2,7 @@
   imports = [
     ./git.nix
     ./bash.nix
+    ./hyprland/hyprland.nix
   ];
 
   home = {

@@ -35,6 +35,8 @@
 		uwsm
 		hyprpolkitagent
 		rofi
+		hyprcursor
+		hyprpaper
 	];
 
 	programs.dconf.enable = true;
