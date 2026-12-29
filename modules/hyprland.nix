@@ -31,7 +31,6 @@
 		slurp
 		playerctl
 		kitty
-		firefox
 		uwsm
 		hyprpolkitagent
 		rofi
