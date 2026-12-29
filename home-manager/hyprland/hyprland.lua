@@ -21,7 +21,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local menu        = "albert toggle"
 
 
 -------------------
@@ -36,11 +36,12 @@ local menu        = "hyprlauncher"
 hl.on("hyprland.start", function () 
 --   hl.exec_cmd(terminal)
 --   hl.exec_cmd("nm-applet")
-        hl.exec_cmd("hyprpaper &")
+        hl.exec_cmd("hyprpaper & albert &")
         hl.exec_cmd("systemctl --user start hyprpolkitagent")
         hl.exec_cmd("mako")
         hl.exec_cmd("wl-paste --type test --watch cliphist store")
         hl.exec_cmd("wl-paste --type image --watch cliphist store")
+        hl.exec_cmd("xhost +SI:localuser:root")
 end)
 
 -----------------------
@@ -255,7 +256,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
@@ -299,7 +300,7 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
-hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("rofi -show drun"))
+-- hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("rofi -show drun"))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----

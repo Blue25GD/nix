@@ -2,8 +2,13 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
+let
+  spacenav-ws = pkgs.callPackage ./packages/spacenav-ws.nix {
+    inherit inputs;
+  };
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -13,6 +18,7 @@
     ./modules/jetbrains.nix
     ./modules/firefox.nix
     ./modules/jdk.nix
+    ./modules/spacenavd.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -76,6 +82,7 @@
     home-manager
     git
     nil
+    spacenav-ws
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

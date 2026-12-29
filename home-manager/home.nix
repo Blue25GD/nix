@@ -3,6 +3,8 @@
     ./git.nix
     ./bash.nix
     ./hyprland/hyprland.nix
+    ./spacenav-ws.nix
+    ./albert.nix
   ];
 
   home = {
