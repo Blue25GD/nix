@@ -79,12 +79,21 @@
     quickshell
     swayosd
     xorg.xhost
+    imv
   ];
 
   programs.dconf.enable = true;
 
   xdg.mime.defaultApplications = {
     "inode/directory" = "dolphin.desktop";
+
+    "image/png" = "imv.desktop";
+    "image/jpeg" = "imv.desktop";
+    "image/webp" = "imv.desktop";
+    "image/gif" = "imv.desktop";
+    "image/bmp" = "imv.desktop";
+    "image/tiff" = "imv.desktop";
+    "image/svg+xml" = "imv.desktop";
   };
 
   services.sysc-greet = {
