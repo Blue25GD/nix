@@ -86,11 +86,10 @@
     "inode/directory" = "dolphin.desktop";
   };
 
-  services.greetd = {
+  services.sysc-greet = {
     enable = true;
-    settings.default_session = {
-      command = "${pkgs.tuigreet}/bin/tuigreet --time";
-      user = "greeter";
-    };
+    compositor = "hyprland";
   };
+
+  systemd.services.greetd.environment.SYSC_COMPOSITOR = "hyprland";
 }

@@ -6,8 +6,8 @@
     extraConfig = ''
       background {
         path = ${config.home.homeDirectory}/.config/hypr/wallpaper.jpg
-        blur_passes = 2
-        blur_size = 5
+        blur_passes = 3
+        blur_size = 8
       }
 
       general {
@@ -15,24 +15,34 @@
         ignore_empty_input = true
       }
 
+      image {
+        path = ${config.home.homeDirectory}/.config/hypr/lock-avatar.png
+        size = 180
+        rounding = -1
+        position = 0, 140
+        halign = center
+        valign = center
+      }
+
       label {
-        text = $TIME
-        font_size = 64
-        position = 0, 120
+        text = $DESC
+        font_size = 32
+        position = 0, -25
         halign = center
         valign = center
       }
 
       input-field {
-        size = 320, 56
-        position = 0, -80
+        size = 420, 60
+        position = 0, -105
         halign = center
         valign = center
         dots_center = true
         fade_on_empty = false
         outline_thickness = 2
-        outer_color = rgba(255, 255, 255, 0.35)
-        inner_color = rgba(0, 0, 0, 0.55)
+        rounding = 8
+        outer_color = rgba(53, 132, 228, 0.9)
+        inner_color = rgba(95, 105, 110, 0.72)
         font_color = rgb(255, 255, 255)
         placeholder_text = Password
       }

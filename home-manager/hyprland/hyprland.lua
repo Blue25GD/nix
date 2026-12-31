@@ -348,3 +348,11 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- Keep Albert focused while its launcher window is visible.
+hl.window_rule({
+    name  = "keep-albert-focused",
+    match = { class = "(?i)^albert$" },
+
+    stay_focused = true,
+})

@@ -16,6 +16,12 @@
   xdg.configFile."hypr/hyprcursor.lua".source = ./hyprcursor.lua;
   xdg.configFile."hypr/hyprpaper.conf".source = ./hyprpaper.conf;
   xdg.configFile."hypr/wallpaper.jpg".source = ./wallpaper.jpg;
+  xdg.configFile."hypr/lock-avatar.png".source = ./lock-avatar.png;
+  xdg.configFile."mako/config".text = ''
+    font=JetBrains Mono 14
+    default-timeout=5000
+    width=500
+  '';
 
 
   home.pointerCursor = {
