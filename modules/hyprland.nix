@@ -61,6 +61,7 @@
     hyprpaper
     albert
     libnotify
+    quickshell
   ];
 
   programs.dconf.enable = true;

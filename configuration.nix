@@ -20,6 +20,8 @@ in
     ./modules/jdk.nix
     ./modules/spacenavd.nix
     ./modules/deskflow.nix
+    ./modules/rocm.nix
+    ./modules/llamacpp.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -67,6 +69,8 @@ in
     extraGroups = [
       "networkmanager"
       "wheel"
+      "video"
+      "render"
     ];
     packages = with pkgs; [ ];
   };
@@ -84,7 +88,10 @@ in
     git
     nil
     spacenav-ws
+    openssl
   ];
+
+  programs.nix-ld.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
