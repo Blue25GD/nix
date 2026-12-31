@@ -14,6 +14,8 @@ in
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./modules/hyprland.nix
+    ./modules/audio.nix
+    ./modules/network-bluetooth.nix
     ./modules/vscode.nix
     ./modules/jetbrains.nix
     ./modules/firefox.nix
@@ -23,6 +25,9 @@ in
     ./modules/rocm.nix
     ./modules/llamacpp.nix
   ];
+
+  # Allow Hyprlock to authenticate through PAM.
+  security.pam.services.hyprlock = { };
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;

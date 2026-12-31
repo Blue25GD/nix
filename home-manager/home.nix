@@ -3,6 +3,8 @@
     ./git.nix
     ./bash.nix
     ./hyprland/hyprland.nix
+    ./kitty.nix
+    ./hyprland/lock-idle.nix
     ./spacenav-ws.nix
     ./albert.nix
   ];

@@ -32,6 +32,21 @@
 
   security.polkit.enable = true;
 
+  services.udev.packages = [ pkgs.swayosd ];
+
+  systemd.services.swayosd-libinput-backend = {
+    description = "SwayOSD keyboard event backend";
+    wantedBy = [ "graphical.target" ];
+    partOf = [ "graphical.target" ];
+    after = [ "graphical.target" ];
+    serviceConfig = {
+      Type = "dbus";
+      BusName = "org.erikreider.swayosd";
+      ExecStart = "${pkgs.swayosd}/bin/swayosd-libinput-backend";
+      Restart = "on-failure";
+    };
+  };
+
   nixpkgs.overlays = [
     (final: prev: {
       albert = prev.albert.overrideAttrs (old: {
@@ -62,6 +77,7 @@
     albert
     libnotify
     quickshell
+    swayosd
   ];
 
   programs.dconf.enable = true;

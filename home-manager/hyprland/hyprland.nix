@@ -8,6 +8,11 @@
     extraConfig = builtins.readFile ./hyprland.lua;
   };
 
+  services.swayosd = {
+    enable = true;
+    topMargin = 0.9;
+  };
+
   xdg.configFile."hypr/hyprcursor.lua".source = ./hyprcursor.lua;
   xdg.configFile."hypr/hyprpaper.conf".source = ./hyprpaper.conf;
   xdg.configFile."hypr/wallpaper.jpg".source = ./wallpaper.jpg;
