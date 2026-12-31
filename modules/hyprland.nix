@@ -78,6 +78,7 @@
     libnotify
     quickshell
     swayosd
+    xorg.xhost
   ];
 
   programs.dconf.enable = true;

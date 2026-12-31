@@ -14,6 +14,7 @@ in
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./modules/hyprland.nix
+    ./modules/gnome-keyring.nix
     ./modules/audio.nix
     ./modules/network-bluetooth.nix
     ./modules/vscode.nix
