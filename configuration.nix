@@ -19,6 +19,7 @@ in
     ./modules/firefox.nix
     ./modules/jdk.nix
     ./modules/spacenavd.nix
+    ./modules/deskflow.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
